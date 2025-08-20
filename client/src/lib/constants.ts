@@ -39,4 +39,5 @@ export const AUDIO_SOURCES = [
 ];
 
 // Hero background image - Islamic wedding couple
-export const HERO_BACKGROUND_IMAGE = "https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=1080";
+import heroBackgroundImage from "@assets/generated_images/Islamic_wedding_couple_portrait_cd1caf3f.png";
+export const HERO_BACKGROUND_IMAGE = heroBackgroundImage;

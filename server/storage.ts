@@ -85,7 +85,7 @@ export class MemStorage implements IStorage {
 
     categoriesData.forEach(category => {
       const id = randomUUID();
-      const cat: Category = { ...category, id };
+      const cat: Category = { ...category, id, itemCount: category.itemCount ?? 0 };
       this.categories.set(id, cat);
     });
 
@@ -97,7 +97,7 @@ export class MemStorage implements IStorage {
         description: "High-quality ceramic mug with custom artistic designs",
         descriptionAr: "كوب سيراميك عالي الجودة بتصاميم فنية مخصصة",
         categoryId: Array.from(this.categories.values()).find(c => c.slug === "printed-mugs")?.id || "",
-        image: "https://pixabay.com/get/gd6e7f1167f5a2da73215bc04cc034af37710e4e5c9eea126a06a35004b9f55fef2032952b0a036adcdd2585e7377ff96eb3fbcd7f9be6833131836e788086019_1280.jpg",
+        image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         images: [],
         isNew: true,
         isBestseller: false,
@@ -172,7 +172,7 @@ export class MemStorage implements IStorage {
         description: "Premium coffee mug set with sophisticated designs",
         descriptionAr: "طقم أكواب قهوة فاخر بتصاميم متطورة",
         categoryId: Array.from(this.categories.values()).find(c => c.slug === "printed-mugs")?.id || "",
-        image: "https://pixabay.com/get/gab9dd96674d94b3a8997e690f1d20bcae37f0d073ee85c7467618af79cccdb149e49b5adb3f4d5c8ec9859a64a837712447e3fcabe9ee67158f85662a9bd5146_1280.jpg",
+        image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         images: [],
         isNew: true,
         isBestseller: false,
@@ -185,7 +185,7 @@ export class MemStorage implements IStorage {
 
     productsData.forEach(product => {
       const id = randomUUID();
-      const prod: Product = { ...product, id, createdAt: new Date() };
+      const prod: Product = { ...product, id, createdAt: new Date(), images: product.images ?? [] };
       this.products.set(id, prod);
     });
   }
@@ -215,7 +215,7 @@ export class MemStorage implements IStorage {
 
   async createCategory(insertCategory: InsertCategory): Promise<Category> {
     const id = randomUUID();
-    const category: Category = { ...insertCategory, id };
+    const category: Category = { ...insertCategory, id, itemCount: insertCategory.itemCount ?? 0 };
     this.categories.set(id, category);
     return category;
   }
@@ -236,7 +236,7 @@ export class MemStorage implements IStorage {
 
   async createProduct(insertProduct: InsertProduct): Promise<Product> {
     const id = randomUUID();
-    const product: Product = { ...insertProduct, id, createdAt: new Date() };
+    const product: Product = { ...insertProduct, id, createdAt: new Date(), images: insertProduct.images ?? [] };
     this.products.set(id, product);
     return product;
   }
@@ -247,7 +247,14 @@ export class MemStorage implements IStorage {
 
   async createQuote(insertQuote: InsertQuote): Promise<Quote> {
     const id = randomUUID();
-    const quote: Quote = { ...insertQuote, id, createdAt: new Date(), status: "pending" };
+    const quote: Quote = { 
+      ...insertQuote, 
+      id, 
+      createdAt: new Date(), 
+      status: "pending",
+      productId: insertQuote.productId ?? null,
+      customDescription: insertQuote.customDescription ?? null
+    };
     this.quotes.set(id, quote);
     return quote;
   }

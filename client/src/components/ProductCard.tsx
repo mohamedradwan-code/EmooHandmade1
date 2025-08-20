@@ -51,7 +51,7 @@ export function ProductCard({ product }: ProductCardProps) {
           data-testid={`img-product-${product.slug}`}
         />
         
-        {product.discountPercentage > 0 && (
+        {product.discountPercentage && product.discountPercentage > 0 && (
           <Badge 
             className="absolute top-3 left-3 bg-royal-gold text-white px-3 py-1 rounded-full text-sm font-semibold badge-discount"
             data-testid={`badge-discount-${product.slug}`}
@@ -111,7 +111,7 @@ export function ProductCard({ product }: ProductCardProps) {
           >
             {t("priceOnRequest")}
           </div>
-          {product.discountPercentage > 0 && (
+          {product.discountPercentage && product.discountPercentage > 0 && (
             <div className="text-sm text-etsy-grey">
               + {product.discountPercentage}% {t("twentyPercentOff")}
             </div>

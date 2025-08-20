@@ -20,7 +20,7 @@ export function FloatingCalculator() {
 
   return (
     <div 
-      className="fixed bottom-4 right-4 z-40 bg-white rounded-xl shadow-xl border border-gray-200 p-4 w-64 calculator-widget"
+      className="fixed bottom-4 right-4 z-40 bg-white rounded-xl shadow-xl border border-gray-200 p-3 w-56 calculator-widget"
       data-testid="calculator-widget"
     >
       <div className="flex justify-between items-center mb-3">

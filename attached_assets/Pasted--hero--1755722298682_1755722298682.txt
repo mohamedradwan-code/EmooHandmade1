@@ -1,0 +1,144 @@
+ اضبط الـ hero: خلفية صورة عريس وعروسة هادية — العروسة محجبة بحجاب إسلامي.
+
+اعمل لوجو: تاج ملكي لامع بصيغة PNG شفافة (بدون خلفية بيضا). يُعرض في الهيرو. يردّ بالإنجليزي كما هو.
+
+اللغات: الموقع ثنائي (عربي/إنجليزي) — عند تغيير اللغة يتغير الموقع بالكامل (نصوص، اتجاه RTL/LTR، محتوى، alt للصور، إلخ).
+
+الموسيقى الخلفية: موسيقى هادية مثل موسيقى الفنادق، تعمل دايماً أثناء التصفح (autoplay).
+
+ملاحظة مهمة: المتصفحات الحديثة تمنع autoplay بالصوت بدون تفاعل المستخدم. اقرأ الملاحظة الفنية أسفل النقاط.
+
+المنتجات والمحتوى المرئي:
+
+صور الطباعة على الماج تكون فعلاً ماج عليه طباعة (صورة mockup حقيقية).
+
+صورة ملابس الأطفال تكون أطفال لابسين فعلاً (مش رسوم أو أي حاجة عامة).
+
+صور باقي الأقسام يجب أن تتطابق مع اسم القسم (طارات أفراح خشبية → صورة طارة خشب، عقود مطرزة → صورة عقد مطرز، مناديل مطرز → صورة مناديل مطرّزة).
+
+أي صورة لا تعمل أو لا تُعرض — احذفها واستبدلها بـصور شغالة ومناسبة. اتأكد مليون مرة إنها شغّالة.
+
+الأسعار: شيل السعر الظاهر من البطاقات— اكتب بدلاً منه: "السعر عند الطلب" (Price on Request).
+
+عرض ترويجي: خصم 20% هذا الشهر — يظهر بجانب "السعر عند الطلب" أو كـ badge في صفحة المنتج.
+
+آلة الحاسبة (Calculator) — تصميم وخصائص:
+
+تكون على شكل mug (أي: واجهة تحاكي شكل كوب، لكن كـ widget/mini-app).
+
+تظهر بشكل واضح على الموقع لكن أصغر شوية من التصميم الحالي.
+
+كل الأزرار شغّالة وفعّالة (plus, minus, quantity, options like size/print, apply discount, calculate shipping).
+
+النتيجة تعرض: subtotal, discount (20% if within promo), estimated shipping, total.
+
+الحواف والسلاسة: حواف ناعمة، انطباعات خفيفة، تفاعلات سلسة (transitions).
+
+Calculator section: يكون قسم مستقل ومطروح كـ section كبير رأسي (مش مربع صغير ولا تاب).
+
+أقسام الموقع: خلي السكاشن كبيرة وواضحة تحت بعض (vertical full-width sections) — لا تابات صغيرة أو بطاقات صغيرة مبعثرة.
+
+العنوان والدليفري: العنوان الافتراضي: القاهرة، مصر. التوصيل متاح لأي مكان في الجمهورية (nationwide delivery). اظهر ذلك بوضوح في صفحة الشحن/الفوتر.
+
+ملفات الصوت والصور:
+
+الموسيقى: مصدر مفتوح أو YouTube (لو من YouTube لازم تراعي السياسات وطرق الاستضافة؛ الأفضل تستضيف ملف MP3 مرخّص/مفتوح أو شراء ترخيص).
+
+كل الصور الرئيسية والماك آب واللوجو لازم في مجلد public/assets/ أو public/media/ في الريبو.
+
+تجربة المستخدم Accessibility & UX:
+
+توفير زر mute/unmute اختياري (حتى لو هدفك autoplay، خلي زر للتحكم لأنه لازم).
+
+تحسّن الـ keyboard accessibility للأزرار بالـ calculator.
+
+اختبار ومراجعة:
+
+اختبارات سريعة للتأكد من: استجابة الصور، صحة الروابط، عمل الـ calculator بدقة حسابية، تغيّر اللغة كاملًا، عمل الـ music loop، وضوح الـ logo PNG بدون خلفية.
+
+ملاحظات فنية مهمة (لازم تقرأها قبل التنفيذ)
+
+Autoplay صوتي في المتصفح: معظم المتصفحات تمنع autoplay للصوت إذا ماكانش المستخدم قدّم تفاعل (click). حلول عملية:
+
+شغّل المقطع مكتوم (muted) تلقائيًا ثم فك الكتم بعد أول تفاعل للمستخدم (ليس ما طلبته لكن عملي).
+
+اطلب من المستخدم تفاعل صغير (مثلاً: "Welcome — اضغط للمتابعة") — سيعتبره المتصفح gesture ويجيز التشغيل.
+
+بديل أقرب للي طلبته: تشغيل loop على مستوى Audio element مع محاولة autoplay؛ لكن قد يتوقف في كثير من الأجهزة — لازم تكون جاهز لتجربة fallback (مثلاً: عرض رسالة صغيرة "لتشغيل الموسيقى اضغط هنا").
+
+الـ Logo PNG شفاف: قدّم الـ logo بصيغتين: logo.png (transparent PNG 72–300dpi) وlogo.svg (لجودة متجهة). ضعهم في public/assets/logo.png و public/assets/logo.svg.
+
+الماك آب للماج: استخدم صورة mockup عالية الجودة (mockup template) مع طبقة الطباعة مدمجة، أو استعمل CSS للـ overlay إذا كانت صورة المنتج منفصلة.
+
+الـ Price on Request + Promo: لأن السعر غير ظاهر، احرص على CTA واضح (Request Price) يفتح modal/lead-form مع حقل العنوان (pre-fill بالقاهرة) وخيارات الشحن. أرسل البريد/WhatsApp تلقائيًا لفريق المبيعات مع تفاصيل طلب السعر.
+
+الـ Calculator كـ Component: اختبر الحالات: إضافة منتجات مختلفة، خيارات متنوعة (طباعة/قياس/خامة)، تطبيق خصم 20% مشروط بالتاريخ.
+
+الـ Images broken links: اكتب script صغير (Node.js) يمر على مسارات الصور في المحتوى ويتأكد من استجابتهم (status 200) قبل ال-deploy.
+
+الـ LTR/RTL: استخدام i18n library (react-i18next أو next-i18next) وتغيير dir="rtl" عند العربية. احرص على أن كل component يدعم RTL (margin/padding flipped).
+
+مقترح بنية ملفات سريعة (where to put things)
+public/
+  assets/
+    logo.png
+    logo.svg
+    hero/
+      hero-bridal.jpg
+    products/
+      mug-print-mockup.jpg
+      kids-clothes.jpg
+      wooden-hoop.jpg
+      embroidered-necklace.jpg
+      embroidered-napkin.jpg
+    audio/
+      ambient-hotel.mp3
+
+src/
+  components/
+    Hero.tsx
+    MugCalculator.tsx      <-- الـ widget على شكل mug
+    ProductCard.tsx
+    ProductPage.tsx
+    LanguageSwitcher.tsx
+    Footer.tsx
+  i18n/
+    en.json
+    ar.json
+  styles/
+    theme.css / tailwind.config.js (الألوان: terracotta, sage, gold)
+
+واجهة سريعة للـ Mug Calculator (Pseudo-React API)
+// MugCalculator.tsx (pseudo)
+export default function MugCalculator({ itemsInCart, onUpdate }) {
+  // state: items[], subtotal, discount, shipping, total
+  // actions: addItem, removeItem, changeQty, calcShipping
+  // UI: mug-shape wrapper, quantity controls, small size, smooth transitions
+}
+
+
+تفاصيل تنفيذية:
+
+كل زر يملك aria-label.
+
+الحسابات تتم بدقة عشرية (use cents integers).
+
+اختبار: إضافة منتج ×3 يُطبّق الخصم 20% إن التاريخ ضمن الكوبون.
+
+أولويات التنفيذ (ترتيب مقترح)
+
+استبدال الصور المكسورة والتأكد من تطابق كل صورة مع النص.
+
+رفع اللوجو (PNG + SVG) في public/assets.
+
+تعديل الهيرو: صورة جديدة (bride hijab) + عرض اللوجو + CTA.
+
+بناء MugCalculator كـ component صغير ووضعه في قسم مخصص أصغر شوية.
+
+ازالة الأسعار من الكاردات واستبدالها بـ "السعر عند الطلب" + badge "20% this month".
+
+إعداد i18n وتغيير كامل الموقع على تبديل اللغة.
+
+إضافة الموسيقى الخلفية مع fallback وشرح للمستخدم لو لم تُشغّل.
+
+QA شامل: الصور، اللغات، calculator، shipping، accessibility.
