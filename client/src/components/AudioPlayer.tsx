@@ -11,11 +11,11 @@ export function AudioPlayer() {
   const [volume, setVolume] = useState([50]);
   const [hasInteracted, setHasInteracted] = useState(false);
 
-  // Multiple audio sources for reliability
+  // Multiple audio sources for relaxing background music
   const audioSources = [
-    "https://www.soundjay.com/misc/sounds/hotel-ambiance.mp3",
-    "https://freesound.org/data/previews/316/316847_4939433-lq.mp3",
-    "https://www.zapsplat.com/wp-content/uploads/2015/sound-effects-library/amzn_spa_hotel_lounge_lofi_ambience_loop_001_37843.mp3"
+    "https://archive.org/download/RoyaltyFreeBackgroundMusic/Peaceful_Piano.mp3",
+    "https://archive.org/download/ambient-music-for-video/Piano%20Moment.mp3",
+    "https://archive.org/download/RoyaltyFreeBackgroundMusic/Spa_Relaxation.mp3"
   ];
 
   useEffect(() => {
@@ -25,7 +25,7 @@ export function AudioPlayer() {
     audio.volume = volume[0] / 100;
     audio.loop = true;
 
-    // Auto-play on first user interaction
+    // Auto-play immediately and on first user interaction
     const handleFirstInteraction = () => {
       if (!hasInteracted) {
         setHasInteracted(true);
@@ -33,6 +33,9 @@ export function AudioPlayer() {
       }
     };
 
+    // Try to play immediately
+    setTimeout(() => playAudio(), 1000);
+    
     document.addEventListener('click', handleFirstInteraction, { once: true });
     document.addEventListener('touchstart', handleFirstInteraction, { once: true });
 
@@ -80,37 +83,8 @@ export function AudioPlayer() {
   };
 
   return (
-    <div 
-      className="fixed top-4 right-4 z-50 bg-white rounded-lg shadow-lg p-3 border border-gray-200 audio-player-controls"
-      data-testid="audio-player"
-    >
-      <div className="flex items-center space-x-2">
-        <Button
-          size="sm"
-          className="w-8 h-8 bg-etsy-orange text-white rounded-full hover:bg-orange-600 transition-colors p-0"
-          onClick={togglePlay}
-          data-testid="button-play-pause"
-        >
-          {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3 ml-0.5" />}
-        </Button>
-        
-        <div className="flex items-center space-x-1">
-          <Volume2 className="w-3 h-3 text-etsy-grey" />
-          <Slider
-            value={volume}
-            onValueChange={handleVolumeChange}
-            max={100}
-            min={0}
-            step={1}
-            className="w-16"
-            data-testid="slider-volume"
-          />
-        </div>
-        
-        <span className="text-xs text-etsy-grey whitespace-nowrap">
-          {t("hotelAmbiance")}
-        </span>
-      </div>
+    <div className="hidden">
+      {/* Hidden audio player - music plays automatically without controls */}
       
       <audio 
         ref={audioRef} 

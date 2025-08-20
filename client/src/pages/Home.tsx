@@ -168,9 +168,147 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Our Story Section */}
+      <section className="py-20 bg-gradient-to-r from-etsy-cream to-white">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className={`${isRTL ? 'md:order-2' : ''}`}>
+              <h2 className="text-4xl font-display font-bold text-etsy-black mb-6">
+                {t("ourStory")}
+              </h2>
+              <p className="text-lg text-etsy-grey mb-6 leading-relaxed">
+                {t("ourStoryDescription")}
+              </p>
+              <div className="grid grid-cols-2 gap-6">
+                <div className="text-center p-4 bg-white rounded-lg shadow-sm">
+                  <div className="text-3xl font-bold text-etsy-orange mb-2">15+</div>
+                  <div className="text-sm text-etsy-grey">{t("yearsExperience")}</div>
+                </div>
+                <div className="text-center p-4 bg-white rounded-lg shadow-sm">
+                  <div className="text-3xl font-bold text-etsy-orange mb-2">100%</div>
+                  <div className="text-sm text-etsy-grey">{t("handmade")}</div>
+                </div>
+              </div>
+            </div>
+            <div className={`${isRTL ? 'md:order-1' : ''}`}>
+              <img 
+                src="/src/assets/artisan.png" 
+                alt="Egyptian Artisan" 
+                className="w-full rounded-2xl shadow-xl"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Products Showcase */}
+      <section className="py-20 bg-etsy-orange text-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-display font-bold mb-6">
+              {t("featuredCollection")}
+            </h2>
+            <p className="text-xl opacity-90 max-w-2xl mx-auto">
+              {t("featuredCollectionDesc")}
+            </p>
+          </div>
+          <div className="relative">
+            <img 
+              src="/src/assets/products-display.png" 
+              alt="Featured Products" 
+              className="w-full rounded-2xl shadow-2xl"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-2xl"></div>
+            <div className="absolute bottom-8 left-8 right-8">
+              <h3 className="text-2xl font-bold mb-2">{t("premiumQuality")}</h3>
+              <p className="opacity-90">{t("traditionalCraftsmanship")}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Customer Testimonials */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-display font-bold text-etsy-black mb-6">
+              {t("happyCustomers")}
+            </h2>
+            <p className="text-xl text-etsy-grey max-w-2xl mx-auto">
+              {t("customerTestimonialsDesc")}
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <img 
+                src="/src/assets/customers.png" 
+                alt="Happy Customers" 
+                className="w-full rounded-2xl shadow-xl"
+              />
+            </div>
+            <div className="space-y-8">
+              <div className="bg-etsy-cream p-6 rounded-xl">
+                <div className="flex items-center mb-4">
+                  {[...Array(5)].map((_, i) => (
+                    <span key={i} className="text-yellow-400 text-xl">★</span>
+                  ))}
+                </div>
+                <p className="text-etsy-grey mb-4 italic">
+                  "{t("testimonial1")}"
+                </p>
+                <div className="font-semibold text-etsy-black">- فاطمة أحمد</div>
+              </div>
+              <div className="bg-etsy-cream p-6 rounded-xl">
+                <div className="flex items-center mb-4">
+                  {[...Array(5)].map((_, i) => (
+                    <span key={i} className="text-yellow-400 text-xl">★</span>
+                  ))}
+                </div>
+                <p className="text-etsy-grey mb-4 italic">
+                  "{t("testimonial2")}"
+                </p>
+                <div className="font-semibold text-etsy-black">- Sarah Mohamed</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Special Offers */}
+      <section className="py-20 bg-gradient-to-r from-royal-gold to-etsy-orange text-white">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-4xl font-display font-bold mb-6">
+            {t("specialOffer")}
+          </h2>
+          <p className="text-2xl mb-8 opacity-90">
+            {t("twentyPercentOff")} - {t("limitedTime")}
+          </p>
+          <div className="flex justify-center space-x-8 mb-8">
+            <div className="text-center">
+              <div className="text-3xl font-bold">20%</div>
+              <div className="text-sm opacity-75">{t("discount")}</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold">✓</div>
+              <div className="text-sm opacity-75">{t("freeShipping")}</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold">24h</div>
+              <div className="text-sm opacity-75">{t("fastDelivery")}</div>
+            </div>
+          </div>
+          <Button
+            onClick={() => setIsQuoteModalOpen(true)}
+            className="bg-white text-etsy-orange px-8 py-4 rounded-lg font-semibold text-lg hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 shadow-lg"
+          >
+            {t("getQuoteNow")}
+          </Button>
+        </div>
+      </section>
+
       {/* Categories Section */}
       <section 
-        className="py-20 bg-white" 
+        className="py-20 bg-etsy-cream" 
         id="categories"
         data-testid="section-categories"
       >

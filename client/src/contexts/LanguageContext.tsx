@@ -80,6 +80,24 @@ const translations = {
     // Audio player
     hotelAmbiance: "Hotel Ambiance",
     
+    // New sections
+    ourStory: "Our Story",
+    ourStoryDescription: "For over 15 years, EmooHandmade has been creating beautiful handcrafted goods with traditional Egyptian embroidery techniques. Each piece tells a story of cultural heritage and artistic excellence.",
+    yearsExperience: "Years Experience",
+    featuredCollection: "Featured Collection",
+    featuredCollectionDesc: "Discover our most popular handcrafted pieces, each made with love and attention to detail.",
+    premiumQuality: "Premium Quality",
+    traditionalCraftsmanship: "Traditional Craftsmanship",
+    customerTestimonialsDesc: "See what our customers say about our beautiful handcrafted products.",
+    testimonial1: "The embroidery work is absolutely stunning! The quality exceeded my expectations and the attention to detail is remarkable.",
+    testimonial2: "Beautiful handcrafted products with authentic Egyptian designs. Fast delivery and excellent customer service.",
+    specialOffer: "Special Offer",
+    limitedTime: "Limited Time",
+    discount: "Discount",
+    freeShipping: "Free Shipping",
+    fastDelivery: "Fast Delivery",
+    getQuoteNow: "Get Quote Now",
+    
     // Common
     new: "New",
     bestseller: "Bestseller",
@@ -156,6 +174,24 @@ const translations = {
     
     // Audio player
     hotelAmbiance: "أجواء الفندق",
+    
+    // New sections  
+    ourStory: "قصتنا",
+    ourStoryDescription: "لأكثر من 15 عاماً، تبدع EmooHandmade في صنع منتجات يدوية جميلة بتقنيات التطريز المصري التقليدي. كل قطعة تحكي قصة من التراث الثقافي والتميز الفني.",
+    yearsExperience: "سنوات خبرة",
+    featuredCollection: "المجموعة المميزة",
+    featuredCollectionDesc: "اكتشف قطعنا المصنوعة يدوياً الأكثر شعبية، كل منها مصنوع بحب واهتمام بالتفاصيل.",
+    premiumQuality: "جودة فاخرة",
+    traditionalCraftsmanship: "الحرفية التقليدية",
+    customerTestimonialsDesc: "اطلع على ما يقوله عملاؤنا حول منتجاتنا اليدوية الجميلة.",
+    testimonial1: "عمل التطريز رائع تماماً! الجودة فاقت توقعاتي والاهتمام بالتفاصيل لا يُصدق.",
+    testimonial2: "منتجات يدوية جميلة بتصاميم مصرية أصيلة. توصيل سريع وخدمة عملاء ممتازة.",
+    specialOffer: "عرض خاص",
+    limitedTime: "لفترة محدودة",
+    discount: "خصم",
+    freeShipping: "شحن مجاني",
+    fastDelivery: "توصيل سريع",
+    getQuoteNow: "احصل على عرض سعر الآن",
     
     // Common
     new: "جديد",
