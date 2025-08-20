@@ -41,7 +41,7 @@ export class MemStorage implements IStorage {
         nameAr: "أكواب مطبوعة",
         description: "Custom designs on premium ceramic mugs",
         descriptionAr: "تصاميم مخصصة على أكواب سيراميك فاخرة",
-        image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        image: "/src/assets/printed-mugs.png",
         itemCount: 150,
         slug: "printed-mugs"
       },
@@ -59,7 +59,7 @@ export class MemStorage implements IStorage {
         nameAr: "أطواق الزفاف",
         description: "Elegant wooden hoops for special occasions",
         descriptionAr: "أطواق خشبية أنيقة للمناسبات الخاصة",
-        image: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        image: "/src/assets/wedding-hoops.png",
         itemCount: 45,
         slug: "wedding-hoops"
       },
@@ -77,7 +77,7 @@ export class MemStorage implements IStorage {
         nameAr: "مناديل مطرزة",
         description: "Professional quality embroidered table linens",
         descriptionAr: "أقمشة مائدة مطرزة بجودة احترافية",
-        image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        image: "/src/assets/embroidered-napkins.png",
         itemCount: 92,
         slug: "embroidered-napkins"
       }

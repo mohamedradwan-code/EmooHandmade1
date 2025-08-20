@@ -8,6 +8,8 @@ import { useWhatsApp } from "@/hooks/use-whatsapp";
 import { CategoryCard } from "@/components/CategoryCard";
 import { ProductCard } from "@/components/ProductCard";
 import { QuoteModal } from "@/components/QuoteModal";
+import { LanguageToggle } from "@/components/LanguageToggle";
+import { ConfettiAnimation } from "@/components/ConfettiAnimation";
 import type { Category, Product } from "@shared/schema";
 import { HERO_STATS, CATEGORY_FILTERS, COMPANY_INFO, SOCIAL_LINKS, HERO_BACKGROUND_IMAGE } from "@/lib/constants";
 
@@ -39,6 +41,9 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-etsy-cream">
+      {/* Confetti Animation */}
+      <ConfettiAnimation />
+      
       {/* Header */}
       <header 
         className="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-30"
@@ -76,6 +81,7 @@ export default function Home() {
             </nav>
             
             <div className={`flex items-center space-x-4 ${isRTL ? 'space-x-reverse' : ''}`}>
+              <LanguageToggle />
               <Button
                 onClick={() => setIsQuoteModalOpen(true)}
                 className="bg-etsy-orange text-white px-6 py-2 rounded-lg font-medium hover:bg-orange-600 transition-colors flex items-center space-x-2 btn-etsy-primary"
