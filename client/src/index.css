@@ -1,0 +1,266 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Etsy-inspired color palette */
+  --etsy-orange: hsl(24, 100%, 50%);
+  --etsy-cream: hsl(39, 100%, 98%);
+  --etsy-black: hsl(0, 0%, 13%);
+  --etsy-grey: hsl(0, 0%, 46%);
+  --royal-gold: hsl(45, 68%, 52%);
+  --egyptian-turquoise: hsl(180, 69%, 37%);
+  
+  /* Base design system colors */
+  --background: hsl(39, 100%, 98%);
+  --foreground: hsl(0, 0%, 13%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(0, 0%, 13%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(0, 0%, 13%);
+  --primary: hsl(24, 100%, 50%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(0, 0%, 96%);
+  --secondary-foreground: hsl(0, 0%, 13%);
+  --muted: hsl(0, 0%, 96%);
+  --muted-foreground: hsl(0, 0%, 46%);
+  --accent: hsl(39, 100%, 98%);
+  --accent-foreground: hsl(24, 100%, 50%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(0, 0%, 90%);
+  --input: hsl(0, 0%, 96%);
+  --ring: hsl(24, 100%, 50%);
+  
+  /* Chart colors */
+  --chart-1: hsl(24, 100%, 50%);
+  --chart-2: hsl(160, 84%, 39%);
+  --chart-3: hsl(30, 80%, 55%);
+  --chart-4: hsl(140, 49%, 46%);
+  --chart-5: hsl(340, 75%, 55%);
+  
+  /* Sidebar colors */
+  --sidebar-background: hsl(0, 0%, 100%);
+  --sidebar-foreground: hsl(0, 0%, 13%);
+  --sidebar-primary: hsl(24, 100%, 50%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(39, 100%, 98%);
+  --sidebar-accent-foreground: hsl(24, 100%, 50%);
+  --sidebar-border: hsl(0, 0%, 90%);
+  --sidebar-ring: hsl(24, 100%, 50%);
+  
+  /* Typography */
+  --font-arabic: 'Amiri', serif;
+  --font-english: 'Poppins', sans-serif;
+  --font-display: 'Playfair Display', serif;
+  --font-sans: 'Poppins', sans-serif;
+  --font-serif: 'Amiri', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  /* Border radius */
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: hsl(0, 0%, 5%);
+  --foreground: hsl(0, 0%, 95%);
+  --card: hsl(0, 0%, 8%);
+  --card-foreground: hsl(0, 0%, 95%);
+  --popover: hsl(0, 0%, 5%);
+  --popover-foreground: hsl(0, 0%, 95%);
+  --primary: hsl(24, 100%, 50%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(0, 0%, 15%);
+  --secondary-foreground: hsl(0, 0%, 95%);
+  --muted: hsl(0, 0%, 15%);
+  --muted-foreground: hsl(0, 0%, 60%);
+  --accent: hsl(0, 0%, 15%);
+  --accent-foreground: hsl(24, 100%, 50%);
+  --destructive: hsl(0, 62%, 30%);
+  --destructive-foreground: hsl(0, 0%, 95%);
+  --border: hsl(0, 0%, 20%);
+  --input: hsl(0, 0%, 15%);
+  --ring: hsl(24, 100%, 50%);
+  --sidebar-background: hsl(0, 0%, 8%);
+  --sidebar-foreground: hsl(0, 0%, 95%);
+  --sidebar-primary: hsl(24, 100%, 50%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(0, 0%, 15%);
+  --sidebar-accent-foreground: hsl(24, 100%, 50%);
+  --sidebar-border: hsl(0, 0%, 20%);
+  --sidebar-ring: hsl(24, 100%, 50%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: var(--font-english);
+  }
+  
+  /* RTL support */
+  [dir="rtl"] {
+    font-family: var(--font-arabic);
+  }
+  
+  /* Smooth animations */
+  * {
+    transition: all 0.2s ease-in-out;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground;
+  }
+}
+
+@layer components {
+  /* Etsy-inspired button styles */
+  .btn-etsy-primary {
+    @apply bg-[hsl(24,100%,50%)] text-white hover:bg-[hsl(24,100%,45%)] transition-colors;
+  }
+  
+  .btn-etsy-secondary {
+    @apply bg-white text-[hsl(24,100%,50%)] border border-[hsl(24,100%,50%)] hover:bg-[hsl(39,100%,98%)] transition-colors;
+  }
+  
+  /* Hero gradient background */
+  .hero-gradient {
+    background: linear-gradient(135deg, hsl(24, 100%, 50%) 0%, hsl(45, 68%, 52%) 100%);
+  }
+  
+  /* Card hover effects */
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-2;
+  }
+  
+  /* Islamic pattern decorations */
+  .islamic-pattern {
+    background-image: radial-gradient(circle at 1px 1px, hsl(45, 68%, 52%) 1px, transparent 0);
+    background-size: 20px 20px;
+    opacity: 0.1;
+  }
+  
+  /* Calculator display */
+  .calc-display {
+    @apply bg-gray-50 border border-gray-200 rounded text-right text-lg font-mono;
+  }
+  
+  /* Product badges */
+  .badge-new {
+    @apply bg-[hsl(24,100%,50%)] text-white;
+  }
+  
+  .badge-bestseller {
+    @apply bg-green-500 text-white;
+  }
+  
+  .badge-discount {
+    @apply bg-[hsl(45,68%,52%)] text-white;
+  }
+}
+
+@layer utilities {
+  /* Text utilities */
+  .text-etsy-orange {
+    color: hsl(24, 100%, 50%);
+  }
+  
+  .text-etsy-grey {
+    color: hsl(0, 0%, 46%);
+  }
+  
+  .text-royal-gold {
+    color: hsl(45, 68%, 52%);
+  }
+  
+  /* Background utilities */
+  .bg-etsy-orange {
+    background-color: hsl(24, 100%, 50%);
+  }
+  
+  .bg-etsy-cream {
+    background-color: hsl(39, 100%, 98%);
+  }
+  
+  .bg-royal-gold {
+    background-color: hsl(45, 68%, 52%);
+  }
+  
+  /* Animation utilities */
+  .animate-gentle-pulse {
+    animation: gentle-pulse 3s ease-in-out infinite;
+  }
+  
+  @keyframes gentle-pulse {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.02);
+    }
+  }
+  
+  /* Floating elements */
+  .float-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+/* Custom component styles */
+.audio-player-controls {
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.calculator-widget {
+  backdrop-filter: blur(15px);
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+/* Responsive typography */
+@media (max-width: 768px) {
+  .hero-title {
+    @apply text-4xl;
+  }
+  
+  .hero-subtitle {
+    @apply text-lg;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
